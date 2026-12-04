@@ -17,6 +17,8 @@ const stock = (file: string, alt: string, width = 960, height = 600): SiteImage 
 export const HERO_IMAGE = {
   src: "/images/stock/dubai-skyline-hero.webp",
   srcSmall: "/images/stock/dubai-skyline-hero-1024.webp",
+  srcXs: "/images/stock/dubai-skyline-hero-768.webp",
+  srcMd: "/images/stock/dubai-skyline-hero-1280.webp",
   alt: "Dubai skyline with Burj Khalifa, where Megavolt works as an electrical and MEP contractor",
   width: 1920,
   height: 1080,

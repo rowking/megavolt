@@ -30,7 +30,7 @@ export default function Home() {
         <div className="absolute inset-0 overflow-hidden bg-slate-900">
           <img
             src={HERO_IMAGE.src}
-            srcSet={`${HERO_IMAGE.srcSmall} 1024w, ${HERO_IMAGE.src} 1920w`}
+            srcSet={`${HERO_IMAGE.srcXs} 768w, ${HERO_IMAGE.srcSmall} 1024w, ${HERO_IMAGE.srcMd} 1280w, ${HERO_IMAGE.src} 1920w`}
             sizes="100vw"
             alt=""
             width={HERO_IMAGE.width}
