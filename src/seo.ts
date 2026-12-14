@@ -20,7 +20,7 @@ const STATIC: Record<string, Omit<Seo, "indexable">> = {
   "/": {
     title: "Electrical & MEP Contractor in Dubai | DEWA Registered | Megavolt",
     description:
-      "DEWA registered electrical and MEP contractor in Dubai since 2020: power upgrades, new meters, DB works, fit-outs, EV chargers and solar, with DEWA, RTA and DM approvals. Open 24 hours.",
+      "DEWA registered electrical & MEP contractor in Dubai since 2020: sub-metering & metering projects, power upgrades, new meters, DB works, fit-outs, EV chargers.",
   },
   "/about": {
     title: `About Us | ${brand}`,
