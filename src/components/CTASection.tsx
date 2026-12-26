@@ -25,7 +25,7 @@ export default function CTASection({
             Get a Free Quote <ArrowRight size={18} />
           </Link>
           <a
-            href={`tel:${COMPANY.phone}`}
+            href={`tel:+${COMPANY.whatsapp}`}
             className="inline-flex items-center gap-2 text-white font-semibold px-6 py-3 border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all"
           >
             <Phone size={18} /> {COMPANY.phone}
