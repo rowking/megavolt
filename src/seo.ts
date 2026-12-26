@@ -18,7 +18,7 @@ const brand = "Megavolt Technical Services";
 
 const STATIC: Record<string, Omit<Seo, "indexable">> = {
   "/": {
-    title: "Electrical & MEP Contractor in Dubai | DEWA Registered | Megavolt",
+    title: "DEWA Approved Electrical Contractor in Dubai | Megavolt",
     description:
       "DEWA registered electrical & MEP contractor in Dubai since 2020: sub-metering & metering projects, power upgrades, new meters, DB works, fit-outs, EV chargers.",
   },
