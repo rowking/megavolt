@@ -57,10 +57,10 @@ const DUBAI_AREAS = [
 export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/electrical-contractor-dubai",
-    title: "Electrical Contractor in Dubai | DEWA Registered | Megavolt",
+    title: "DEWA Approved Electrical Contractor in Dubai | Megavolt",
     description:
-      "DEWA registered electrical contractor in Dubai for DB and panel upgrades, power upgrades, new and separate meters, wiring and fit-outs. Drawings and DEWA approval included. Open 24 hours.",
-    h1: "Electrical Contractor in Dubai",
+      "DEWA approved electrical contractor in Dubai for DB upgrades, power upgrades, new and separate meters, wiring and fit-outs. Drawings and DEWA approval included. Open 24 hours.",
+    h1: "DEWA Approved Electrical Contractor in Dubai",
     eyebrow: "DEWA Registered Electrical Contractor",
     intro: [
       "Megavolt Technical Services is a DEWA registered electrical contractor in Dubai, working since 2020 on villas, apartments, offices, shops, restaurants, warehouses and factories.",

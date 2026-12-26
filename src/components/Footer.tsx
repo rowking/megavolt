@@ -83,7 +83,7 @@ export default function Footer() {
                 </li>
               ))}
               {[
-                ["/electrical-contractor-dubai", "Electrical Contractor Dubai"],
+                ["/electrical-contractor-dubai", "DEWA Approved Electrical Contractor Dubai"],
                 ["/mep-contractor-dubai", "MEP Contractor Dubai"],
                 ["/ev-charger-installation-dubai", "EV Charger Installation"],
                 ["/power-upgrade-dubai", "Power Upgrade & Load Increase"],
