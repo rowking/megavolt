@@ -13,6 +13,7 @@ export const COMPANY = {
   approvalsSite: "https://www.uaeapprovalhub.com/",
   instagram: "https://www.instagram.com/megavoltae/",
   linkedin: "https://www.linkedin.com/company/uaeapprovalhub/",
+  facebook: "https://www.facebook.com/profile.php?id=61597442919892",
   license: "Dubai Licensed",
   founded: "2020",
   authorities: "15+",

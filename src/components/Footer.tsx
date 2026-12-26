@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Linkedin, Instagram, ChevronRight, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Linkedin, Instagram, Facebook, ChevronRight, Clock } from "lucide-react";
 import { COMPANY, SERVICES, INDUSTRIES, LOCATIONS, AUTHORITY_LOGOS, OFFICES } from "../data/siteData";
 
 export default function Footer() {
@@ -52,6 +52,7 @@ export default function Footer() {
               {[
                 { Icon: Instagram, href: COMPANY.instagram, label: "Megavolt on Instagram" },
                 { Icon: Linkedin, href: COMPANY.linkedin, label: "UAE Approval Hub on LinkedIn" },
+                { Icon: Facebook, href: COMPANY.facebook, label: "Megavolt on Facebook" },
               ].map(({ Icon, href, label }) => (
                 <a
                   key={href}
@@ -147,7 +148,7 @@ export default function Footer() {
                 <Clock size={16} className="text-amber-400" /> {COMPANY.hours}
               </li>
               <li>
-                <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-2 text-slate-400 hover:text-amber-400 transition-colors">
+                <a href={`tel:+${COMPANY.whatsapp}`} className="flex items-center gap-2 text-slate-400 hover:text-amber-400 transition-colors">
                   <Phone size={16} className="text-amber-400" /> {COMPANY.phone}
                 </a>
               </li>
