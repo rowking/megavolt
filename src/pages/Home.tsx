@@ -407,6 +407,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Realistic visuals */}
+      <section className="py-16 bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4">
+          <span className="eyebrow">Megavolt in Action</span>
+          <h2 className="section-heading mt-2 text-white">DEWA, EV, Fit-Out & Warehouse Work in Dubai</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+            {[
+              ["db", "DEWA approved electrical contractor installing distribution board in Dubai", "DEWA Approved Electrical Contractor"],
+              ["ev", "EV charger installation in Dubai apartment parking", "EV Charger Installation"],
+              ["fitout", "Engineers reviewing Dubai fit-out approval drawings DM DCD DEWA", "Fit-Out Approvals DM · DCD · DEWA"],
+              ["warehouse", "Warehouse LV panel load increase and sub-meters in Dubai", "Load Increase & New Meters"],
+            ].map(([slug, alt, cap]) => (
+              <figure key={slug} className="m-0">
+                <img src={`https://www.uaeapprovalhub.com/assets/realistic/${slug}.jpg?v=20261226b`} alt={alt} width={1200} height={800} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl" />
+                <figcaption className="text-white font-bold py-3">{cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4">
