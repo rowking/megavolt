@@ -1,9 +1,31 @@
 {
   "name": "Megavolt Technical Services",
   "short_name": "Megavolt",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en-AE",
+  "dir": "ltr",
+  "description": "DEWA registered electrical and MEP contractor in Dubai: power upgrades, new meters, DB works, fit-outs and EV chargers. Open 24 hours.",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
   "theme_color": "#0f172a",
   "background_color": "#ffffff",

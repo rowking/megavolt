@@ -29,12 +29,12 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/assets/images/megavolt-logo.webp"
+                src="/megavolt-mark.svg"
                 alt="Megavolt Technical Services"
-                width={46}
-                height={56}
+                width={64}
+                height={64}
                 loading="lazy"
-                className="h-14 w-auto object-contain bg-white rounded-lg p-1"
+                className="h-16 w-16 object-contain bg-white rounded-xl p-1 shrink-0"
               />
               <div>
                 <div className="font-bold text-white text-lg" style={{ fontFamily: "Montserrat, Inter, system-ui, sans-serif" }}>
