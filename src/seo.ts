@@ -39,9 +39,9 @@ const STATIC: Record<string, Omit<Seo, "indexable">> = {
       "Electrical and MEP works for warehouses, offices, villas, hotels, clinics, schools, shops, restaurants, factories, server rooms, public buildings and mosques in Dubai.",
   },
   "/projects": {
-    title: `Projects | ${brand}`,
+    title: `Case Studies & Projects in Dubai | ${brand}`,
     description:
-      "Selected Megavolt projects in Dubai: warehouse power upgrades, office fit-outs, Civil Defence approvals, villa solar and logistics MEP design.",
+      "Megavolt case studies from completed work: Bateel factory 1500 kVA LV panels in DIP, Sahara Centre EV chargers, JAFZA and Al Quoz warehouse metering, Liwan shop DB and office fit-outs.",
   },
   "/blog": {
     title: `Guides on DEWA, DCD & Fit-out Approvals | ${brand}`,
@@ -139,7 +139,7 @@ export function getSeo(pathname: string): Seo {
     const p = PROJECTS.find((x) => x.slug === a);
     if (p) {
       return {
-        title: `${p.title} | ${brand}`,
+        title: `${p.title} — Case Study | ${brand}`,
         description: clip(`${p.location}: ${p.scope}.${p.results ? ` ${p.results}.` : ""}`),
         indexable: true,
       };

@@ -14,15 +14,19 @@ export function ProjectsOverview() {
         <div className="max-w-7xl mx-auto px-4 relative z-10">
           <Breadcrumbs items={[{ label: "Projects" }]} />
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "Montserrat, Inter, system-ui, sans-serif" }}>
-            Our Projects
+            Case Studies & Projects
           </h1>
           <p className="text-lg text-slate-300 max-w-2xl">
-            From DEWA approvals to MEP fit-outs,
-            see how we've helped businesses get compliant and stay operational.
+            Completed Megavolt work with site photos: factory LV panels, EV chargers, warehouse and shop metering, distribution boards and fit-outs across Dubai and Sharjah.
           </p>
         </div>
       </section>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "ItemList",
+        name: "Megavolt case studies and projects",
+        itemListElement: PROJECTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: `https://megavolt.ae/projects/${p.slug}` })),
+      }) }} />
       <section className="py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -100,6 +104,19 @@ export function ProjectDetail() {
         </div>
       </section>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
+        { "@context": "https://schema.org", "@type": "Article", headline: `${project.title} — Case Study`,
+          description: `${project.location}: ${project.scope}.`,
+          image: project.image ? `https://megavolt.ae${project.image}` : undefined,
+          author: { "@type": "Organization", name: "Megavolt Technical Services Co. LLC", url: "https://megavolt.ae/" },
+          publisher: { "@type": "Organization", name: "Megavolt Technical Services Co. LLC", url: "https://megavolt.ae/" },
+          mainEntityOfPage: `https://megavolt.ae/projects/${project.slug}`,
+          about: [project.category, project.location, ...project.authorities] },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://megavolt.ae/" },
+          { "@type": "ListItem", position: 2, name: "Case Studies & Projects", item: "https://megavolt.ae/projects" },
+          { "@type": "ListItem", position: 3, name: project.title, item: `https://megavolt.ae/projects/${project.slug}` } ] },
+      ]) }} />
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-4 mb-10">
@@ -132,7 +149,7 @@ export function ProjectDetail() {
             </figure>
           )}
 
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">Project Scope</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-4">What the Work Involved</h2>
           <p className="text-slate-600 text-lg leading-relaxed">{project.scope}.</p>
           {project.details && (
             <p className="text-slate-600 text-lg leading-relaxed mt-4">{project.details}</p>
@@ -151,7 +168,7 @@ export function ProjectDetail() {
 
           {project.results && (
             <>
-              <h2 className="text-2xl font-bold text-slate-900 mt-8 mb-4">Results</h2>
+              <h2 className="text-2xl font-bold text-slate-900 mt-8 mb-4">Outcome</h2>
               <div className="bg-green-50 border border-green-200 rounded-xl p-6">
                 <CheckCircle size={24} className="text-green-500 mb-2" />
                 <p className="text-slate-700 text-lg">{project.results}</p>
@@ -167,6 +184,13 @@ export function ProjectDetail() {
               </Link>
             </p>
           )}
+
+          <p className="mt-4 text-slate-700">
+            Authority approvals for work like this are handled by our approvals division,{" "}
+            <a href="https://www.uaeapprovalhub.com/case-studies/" className="text-amber-700 font-semibold hover:underline">
+              UAE Approval Hub case studies
+            </a>.
+          </p>
 
           <div className="flex flex-wrap gap-2 mt-8">
             {project.tags.map((t) => (
