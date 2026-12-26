@@ -31,10 +31,10 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <a href={`tel:+${COMPANY.whatsapp}`} data-track="call_click" data-track-place="header" className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
-              <Phone size={14} /> {COMPANY.phone}
+              <Phone size={14} /> <bdi dir="ltr" className="ltr-num">{COMPANY.phone}</bdi>
             </a>
             <a href={`mailto:${COMPANY.email}`} data-track="email_click" data-track-place="header" className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
-              <Mail size={14} /> {COMPANY.email}
+              <Mail size={14} /> <bdi dir="ltr" className="ltr-num">{COMPANY.email}</bdi>
             </a>
             <span className="flex items-center gap-1.5">
               <MapPin size={14} /> Deira, Dubai

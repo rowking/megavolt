@@ -149,12 +149,12 @@ export default function Footer() {
               </li>
               <li>
                 <a href={`tel:+${COMPANY.whatsapp}`} data-track="call_click" data-track-place="footer" className="flex items-center gap-2 py-1.5 text-slate-400 hover:text-amber-400 transition-colors">
-                  <Phone size={16} className="text-amber-400" /> {COMPANY.phone}
+                  <Phone size={16} className="text-amber-400" /> <bdi dir="ltr" className="ltr-num">{COMPANY.phone}</bdi>
                 </a>
               </li>
               <li>
                 <a href={`mailto:${COMPANY.email}`} data-track="email_click" data-track-place="footer" className="flex items-center gap-2 py-1.5 text-slate-400 hover:text-amber-400 transition-colors">
-                  <Mail size={16} className="text-amber-400" /> {COMPANY.email}
+                  <Mail size={16} className="text-amber-400" /> <bdi dir="ltr" className="ltr-num">{COMPANY.email}</bdi>
                 </a>
               </li>
             </ul>

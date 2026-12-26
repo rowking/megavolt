@@ -525,3 +525,16 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* RTL (Arabic /ar): phone, email and Latin numbers must never reverse.
+   Without isolation the bidi algorithm renders +971 56 596 6254 backwards
+   inside an RTL page, which looks untrustworthy to Arabic readers. */
+a[href^="tel:"],
+a[href^="mailto:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir="ltr"],
+.ltr-num {
+  unicode-bidi: isolate;
+}
