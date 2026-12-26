@@ -223,4 +223,7 @@ export function applySeo(pathname: string) {
   set('meta[property="og:description"]', "property", "og:description", seo.description);
   set('meta[property="og:url"]', "property", "og:url", url);
   set('meta[property="og:type"]', "property", "og:type", seo.type || "website");
+  set('meta[name="twitter:title"]', "name", "twitter:title", seo.title);
+  set('meta[name="twitter:description"]', "name", "twitter:description", seo.description);
+  set('meta[name="twitter:image"]', "name", "twitter:image", OG_IMAGE);
 }

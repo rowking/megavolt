@@ -36,6 +36,9 @@ function page(url) {
   swap(/<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${seo.type || "website"}" />`);
   swap(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${can}" />`);
   swap(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${OG_IMAGE}" />`);
+  swap(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(seo.title)}" />`);
+  swap(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(seo.description)}" />`);
+  swap(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${OG_IMAGE}" />`);
   swap(/<div id="root"><\/div>/, `<div id="root">${render(url)}</div>`);
   return html;
 }

@@ -59,11 +59,12 @@ export default function Header() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <img
-                src="/assets/images/megavolt-logo.webp"
+                src="/megavolt-mark.svg"
                 alt="Megavolt Technical Services"
-                width={46}
-                height={56}
-                className="h-14 w-auto object-contain"
+                width={64}
+                height={64}
+                fetchPriority="high"
+                className="h-16 w-16 object-contain shrink-0"
               />
               <div>
                 <div className="font-bold text-slate-900 text-lg leading-none" style={{ fontFamily: "Montserrat, Inter, system-ui, sans-serif" }}>
