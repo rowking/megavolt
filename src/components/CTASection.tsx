@@ -26,6 +26,8 @@ export default function CTASection({
           </Link>
           <a
             href={`tel:+${COMPANY.whatsapp}`}
+            data-track="call_click"
+            data-track-place="cta-section"
             className="inline-flex items-center gap-2 text-white font-semibold px-6 py-3 border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all"
           >
             <Phone size={18} /> {COMPANY.phone}

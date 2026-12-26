@@ -4,6 +4,8 @@ import { pageview, track } from "@vercel/analytics";
  * Counts enquiry actions (phone, WhatsApp, email, contact form) with Vercel Web Analytics.
  * Cookieless and anonymous, so the Privacy and Cookie policies stay accurate.
  * One delegated listener covers every contact link on every page, including ones added later.
+ * Links may set data-track / data-track-place to label the event and where it was clicked
+ * (e.g. sticky-whatsapp, cta-section); unlabelled links fall back to header/footer/page.
  *
  * Custom events (track) are only stored on Vercel Pro. On Hobby, each enquiry is also sent as a
  * virtual page view under /lead/<event>/<page>, which appears in Analytics > Pages on any plan.
@@ -33,9 +35,13 @@ export function initLeadTracking() {
     (e) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
-      const event = kindOf(a.getAttribute("href") || "");
+      const event = a.dataset.track || kindOf(a.getAttribute("href") || "");
       if (!event) return;
-      const place = a.closest("header") ? "header" : a.closest("footer") ? "footer" : "page";
+      const place =
+        a.dataset.trackPlace ||
+        a.closest<HTMLElement>("[data-track-place]")?.dataset.trackPlace ||
+        (a.classList.contains("whatsapp-float") ? "sticky-whatsapp" : null) ||
+        (a.closest("header") ? "header" : a.closest("footer") ? "footer" : "page");
       trackLead(event, place);
     },
     { capture: true },

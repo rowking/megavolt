@@ -1,6 +1,14 @@
 import { Link, useParams } from "react-router-dom";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
-import { BLOG_POSTS } from "../data/siteData";
+import { BLOG_POSTS, PROJECTS } from "../data/siteData";
+
+/** Guide -> related service + a real project, so guides link into services/projects (and back). */
+const GUIDE_LINKS: Record<string, { service: { label: string; path: string }; projectSlug?: string }> = {
+  "how-to-get-dewa-approval-dubai": { service: { label: "power upgrade & load increase in Dubai", path: "/power-upgrade-dubai" }, projectSlug: "jafza-warehouse-power-upgrade" },
+  "dubai-civil-defence-approval-guide": { service: { label: "authority approvals in Dubai", path: "/services/authority-approvals" }, projectSlug: "jlt-restaurant-civil-defence" },
+  "office-fit-out-approval-dubai-checklist": { service: { label: "fit-out services in Dubai", path: "/services/fit-out-services" }, projectSlug: "dubai-hills-bega-office-fit-out" },
+  "warehouse-fit-out-guide-dubai-jafza": { service: { label: "warehouse fit-out in Dubai", path: "/services/fit-out-services/warehouse-fit-out" }, projectSlug: "al-quoz-warehouse-db-sub-metering" },
+};
 import { BLOG_CONTENT } from "../data/content";
 import { blogIcon } from "../components/icons";
 
@@ -107,7 +115,10 @@ export function BlogDetail() {
     );
   }
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const others = BLOG_POSTS.filter((p) => p.slug !== slug);
+  const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 3);
+  const links = GUIDE_LINKS[post.slug];
+  const linkedProject = links?.projectSlug ? PROJECTS.find((p) => p.slug === links.projectSlug) : undefined;
 
   return (
     <div>
@@ -128,6 +139,18 @@ export function BlogDetail() {
         </div>
       </section>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
+        { "@context": "https://schema.org", "@type": "Article", headline: post.title,
+          description: post.excerpt, articleSection: post.category, inLanguage: "en-AE",
+          datePublished: post.date, dateModified: post.updated,
+          author: { "@id": "https://megavolt.ae/#business" },
+          publisher: { "@id": "https://megavolt.ae/#business" },
+          mainEntityOfPage: `https://megavolt.ae/blog/${post.slug}` },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://megavolt.ae/" },
+          { "@type": "ListItem", position: 2, name: "Guides", item: "https://megavolt.ae/blog" },
+          { "@type": "ListItem", position: 3, name: post.title, item: `https://megavolt.ae/blog/${post.slug}` } ] },
+      ]) }} />
       <article className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <div className="flex items-center gap-3 mb-8 pb-6 border-b border-slate-100">
@@ -163,6 +186,17 @@ export function BlogDetail() {
               Authority requirements and fees change. Confirm the current requirements for your
               project before you plan around them, or ask us to check for you.
             </p>
+
+            {links && (
+              <p className="text-slate-600 leading-relaxed mt-8">
+                Related service:{" "}
+                <Link to={links.service.path} className="text-amber-700 font-semibold hover:underline">{links.service.label}</Link>
+                {linkedProject && (<>
+                  {" "}· See it in practice:{" "}
+                  <Link to={`/projects/${linkedProject.slug}`} className="text-amber-700 font-semibold hover:underline">{linkedProject.title}</Link>
+                </>)}
+              </p>
+            )}
 
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mt-8">
               <h3 className="font-bold text-slate-900 mb-2">Need Professional Help?</h3>

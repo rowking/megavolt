@@ -9,6 +9,8 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       className="whatsapp-float"
       aria-label="Chat on WhatsApp"
+      data-track="whatsapp_click"
+      data-track-place="sticky-whatsapp"
     >
       <MessageCircle size={28} color="white" />
     </a>
