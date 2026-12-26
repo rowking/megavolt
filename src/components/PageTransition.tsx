@@ -14,6 +14,10 @@ export default function PageTransition({ children }: { children: React.ReactNode
       return;
     }
     firstPath.current = "";
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayChildren(children);
+      return;
+    }
     setTransitioning(true);
     const timer = setTimeout(() => {
       setDisplayChildren(children);
@@ -24,7 +28,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
 
   return (
     <div
-      className={`transition-all duration-300 ${
+      className={`transition-[opacity,transform] duration-300 ${
         transitioning ? "opacity-0 translate-y-3" : "opacity-100 translate-y-0"
       }`}
     >
