@@ -23,6 +23,12 @@ const STATIC: Record<string, Omit<Seo, "indexable">> = {
     description:
       "DEWA registered electrical & MEP contractor in Dubai since 2020: sub-metering & metering projects, power upgrades, new meters, DB works, fit-outs, EV chargers.",
   },
+  "/ar": {
+    title: "مقاول كهرباء معتمد من ديوا في دبي | ميغافولت",
+    description:
+      "ميغافولت مقاول كهرباء مسجّل لدى ديوا في دبي منذ 2020: موافقات ديوا، عدّادات منفصلة، زيادة أحمال، تجهيز داخلي وشواحن مركبات كهربائية.",
+    lastmod: "2026-12-26",
+  },
   "/about": {
     title: `About Us | ${brand}`,
     description:
