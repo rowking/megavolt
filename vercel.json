@@ -25,6 +25,101 @@
       "permanent": true
     },
     {
+      "source": "/services/authority-approvals/dewa-approval",
+      "destination": "https://www.uaeapprovalhub.com/services/dewa-approval-services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/dubai-municipality",
+      "destination": "https://www.uaeapprovalhub.com/services/dubai-municipality-approval/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/dubai-civil-defence",
+      "destination": "https://www.uaeapprovalhub.com/services/dubai-civil-defence-approval/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/dcd",
+      "destination": "https://www.uaeapprovalhub.com/services/dubai-civil-defence-approval/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/rta-approval",
+      "destination": "https://www.uaeapprovalhub.com/services/rta-approval-noc/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/trakhees",
+      "destination": "https://www.uaeapprovalhub.com/services/dda-trakhees-approval/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/jafza",
+      "destination": "https://www.uaeapprovalhub.com/services/jafza-electrical-approval/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/dubai-south",
+      "destination": "https://www.uaeapprovalhub.com/dubai-authority-approvals/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/nakheel",
+      "destination": "https://www.uaeapprovalhub.com/dubai-authority-approvals/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/tecom",
+      "destination": "https://www.uaeapprovalhub.com/dubai-authority-approvals/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/etisalat",
+      "destination": "https://www.uaeapprovalhub.com/guides/etisalat-du-noc-dubai/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/du",
+      "destination": "https://www.uaeapprovalhub.com/guides/etisalat-du-noc-dubai/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/empower",
+      "destination": "https://www.uaeapprovalhub.com/dubai-authority-approvals/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/emicool",
+      "destination": "https://www.uaeapprovalhub.com/dubai-authority-approvals/",
+      "permanent": true
+    },
+    {
+      "source": "/services/authority-approvals/district-cooling",
+      "destination": "https://www.uaeapprovalhub.com/dubai-authority-approvals/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ev-solutions/dewa-ev-approval",
+      "destination": "https://www.uaeapprovalhub.com/services/ev-charger-approval-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/services/solar-solutions/dewa-solar-approval",
+      "destination": "https://www.uaeapprovalhub.com/services/dewa-approval-services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ev-solutions/ev-charger-installation",
+      "destination": "/ev-charger-installation-dubai",
+      "permanent": true
+    },
+    {
+      "source": "/services/ev-solutions/load-upgrade",
+      "destination": "/power-upgrade-dubai",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
