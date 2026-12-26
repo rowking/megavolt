@@ -231,6 +231,17 @@ export default function Landing() {
             ))}
           </div>
         </div>
+        {page.sources && page.sources.length > 0 && (
+          <div className="max-w-4xl mx-auto px-4 mt-8">
+            <h3 className="font-bold text-slate-900 mb-2">Official sources</h3>
+            <ul className="list-disc pl-5 text-slate-600 space-y-1">
+              {page.sources.map((src) => (
+                <li key={src.url}><a href={src.url} target="_blank" rel="noopener" className="text-amber-700 underline">{src.label}</a></li>
+              ))}
+            </ul>
+            <p className="text-sm text-slate-500 mt-3">Checked 26 Dec 2026. Authority requirements change; confirm the current route for your premises before planning around it.</p>
+          </div>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

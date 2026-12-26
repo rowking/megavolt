@@ -69,6 +69,7 @@ export function Site() {
               <Route path="/mep-contractor-dubai" element={<Landing />} />
               <Route path="/ev-charger-installation-dubai" element={<Landing />} />
               <Route path="/power-upgrade-dubai" element={<Landing />} />
+              <Route path="/db-lv-panel-installation-dubai" element={<Landing />} />
               <Route path="/ar" element={<Arabic />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -23,6 +23,7 @@ export type LandingPage = {
   projectSlugs: string[];
   areas: string[];
   faq: Faq[];
+  sources?: { label: string; url: string }[];
 };
 
 export const HOME_FAQ: Faq[] = [
@@ -242,6 +243,60 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "What does a power upgrade cost?", a: "There are two parts: DEWA's own charges for the added load, which DEWA bills directly, and the contractor's cost for drawings, submission and site work. The site work depends on whether the existing cables and boards can be kept or need replacing, so we quote after a survey." },
       { q: "Will my business have to shut down during the upgrade?", a: "We plan the works around your operations and agree the switchover time with you. Our JAFZA warehouse upgrade from 200A to 600A was completed in 10 days with zero production downtime." },
       { q: "Do I need a load increase for an EV charger?", a: "Not always. If your board and supply have enough spare capacity, the charger can go on a new dedicated circuit. If not, a DEWA load increase is needed first. We check before you buy a charger." },
+    ],
+  },
+
+  {
+    path: "/db-lv-panel-installation-dubai",
+    title: "DB & LV Panel Installation in Dubai | Megavolt",
+    description:
+      "DB and LV panel installation and replacement in Dubai: MDB, SMDB and distribution boards, breakers, earthing, testing and DEWA approval where load or meter changes.",
+    h1: "DB & LV Panel Installation and Replacement in Dubai",
+    eyebrow: "Distribution Boards & LV Panels",
+    intro: [
+      "A distribution board or LV panel needs replacing when it is damaged, overheating, full, or too small for the load you now run — not simply because it is old. Megavolt surveys the existing board, cables and approved DEWA load, then installs or replaces MDBs, SMDBs and DBs with correctly rated breakers and earthing, tested and labelled before handover.",
+      "Board work and load approval are linked. A like-for-like sub-DB change inside your premises is a contracting job; changing the main board, meter arrangement or approved load usually needs a DEWA submission by an enrolled contractor first. We tell you which route your board falls into after the survey, prepare the load schedule and single line diagram where DEWA approval is needed, and plan the switchover so downtime is agreed in advance — no invented prices or timelines, a written quote after survey.",
+    ],
+    image: SERVICE_IMAGES["mep-contracting"],
+    services: [
+      { name: "MDB & SMDB replacement", desc: "Main and sub-main distribution boards sized for the approved load, with main breaker, outgoing ways and spare capacity for planned circuits.", link: "/power-upgrade-dubai" },
+      { name: "DB installation & upgrades", desc: "New and replacement distribution boards for villas, shops, offices, restaurants and warehouses, with circuits split, labelled and tested." },
+      { name: "Breakers & protection", desc: "MCB, MCCB and RCD/RCBO selection matched to cable size and load — a bigger breaker is never fitted just to stop tripping." },
+      { name: "Earthing & bonding", desc: "Earth electrodes, main earthing terminal and bonding checked and upgraded as part of the board works, with test results at handover." },
+      { name: "Load check before you replace", desc: "We compare your equipment list with the approved DEWA load first, so the new board is not undersized on day one.", link: "https://www.uaeapprovalhub.com/guides/dewa-load-increase/" },
+      { name: "Testing & handover", desc: "Insulation, continuity, polarity and RCD tests, updated circuit directory, as-built drawings and test certificates for your records.", link: "/electrical-contractor-dubai" },
+    ],
+    steps: [
+      { title: "Site survey", desc: "Existing board, main breaker, cables, earthing and approved load checked; photos and equipment list recorded." },
+      { title: "Design & load schedule", desc: "Board size, breaker ratings and cable sizes calculated; load schedule and single line diagram prepared where DEWA approval applies." },
+      { title: "Approval route", desc: "We confirm whether the work is internal only or needs DEWA and landlord/building NOC before the switchover." },
+      { title: "Installation & switchover", desc: "New panel installed, circuits transferred and labelled during an agreed shutdown window." },
+      { title: "Testing & handover", desc: "Tests completed, DEWA inspection attended where the application requires it, certificates and as-builts handed over." },
+    ],
+    choose: {
+      title: "Signs your DB or LV panel needs attention",
+      points: [
+        "Breakers trip under normal load, or the board runs hot, buzzes or smells of burning — switch off and call, do not keep resetting.",
+        "No spare ways left, so new circuits are doubled up on existing breakers.",
+        "Scorched terminals, damaged enclosure, missing covers or unlabelled circuits.",
+        "You are adding AC, kitchen equipment, machines or an EV charger and the board has no capacity.",
+        "The board no longer matches the approved load schedule after earlier alterations.",
+        "Earthing has never been tested, or test certificates were never handed over.",
+      ],
+    },
+    projectSlugs: ["dip-bateel-factory-lv-panels", "al-quoz-warehouse-db-sub-metering", "liwan-shop-db-metering", "jumeirah-villa-external-db"],
+    areas: DUBAI_AREAS,
+    faq: [
+      { q: "When does a distribution board need replacing?", a: "When it is damaged or overheating, has no spare ways for the circuits you need, cannot carry the approved load safely, or its protection no longer matches the cables it feeds. Age alone is not the test — we survey the board, cables and load, then advise repair, extension or replacement." },
+      { q: "Does DB replacement need DEWA approval?", a: "It depends on the scope. Internal sub-DB work that does not change the approved load or meter arrangement is normally a contracting job. Changing the main board, meter arrangement or approved load usually needs a DEWA submission by an enrolled contractor and a landlord or building NOC where the premises is leased or managed. We confirm the route after survey, before work starts." },
+      { q: "Can you fit a bigger main breaker to stop tripping?", a: "Not on its own. The breaker protects the cable and is limited by your approved DEWA load; fitting a larger breaker without checking cable size, board rating and approved load can leave the installation unprotected. Tripping is diagnosed first — overload, earth fault and a faulty appliance need different fixes." },
+      { q: "Will the power be off during panel replacement?", a: "Yes, for the switchover. We agree the shutdown window with you in advance, prepare the new board beforehand where possible, and transfer and test circuits in one planned sequence so the outage is as short as the scope allows." },
+      { q: "What does DB or LV panel replacement cost in Dubai?", a: "There is no honest fixed price without a survey: board size and rating, number of circuits, cable and earthing condition, shutdown requirements and whether DEWA or landlord approvals are needed all change the scope. Authority charges, where they apply, are separate from contractor charges. We quote in writing after survey." },
+      { q: "What do we receive at handover?", a: "Test results for the circuits we worked on, a labelled circuit directory in the board, and as-built drawings where the scope included design or a DEWA submission, so the next contractor or inspector can see exactly what was installed." },
+    ],
+    sources: [
+      { label: "DEWA: getting electricity — fit-out connections (official)", url: "https://dewa.gov.ae/en/builder/electricity-network-services/getting-electricity-fit-out-connections" },
+      { label: "DEWA: getting electricity connection (official)", url: "https://www.dewa.gov.ae/en/builder/electricity-network-services/getting-electricity-connection" },
     ],
   },
 ];
