@@ -76,7 +76,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden xl:flex items-center gap-1">
               <Link to="/" className={`nav-link px-3 py-2 ${isActive("/") ? "text-amber-700" : ""}`}>
                 Home
               </Link>
@@ -90,7 +90,7 @@ export default function Header() {
                 onMouseEnter={() => setMegaMenuOpen("services")}
                 onMouseLeave={() => setMegaMenuOpen(null)}
               >
-                <button className={`nav-link px-3 py-2 flex items-center gap-1 ${location.pathname.startsWith("/services") ? "text-amber-700" : ""}`}>
+                <button type="button" aria-haspopup="true" aria-expanded={megaMenuOpen === "services"} onClick={() => setMegaMenuOpen(megaMenuOpen === "services" ? null : "services")} className={`nav-link px-3 py-2 flex items-center gap-1 ${location.pathname.startsWith("/services") ? "text-amber-700" : ""}`}>
                   Services <ChevronDown size={16} className={`transition-transform ${megaMenuOpen === "services" ? "rotate-180" : ""}`} />
                 </button>
                 {megaMenuOpen === "services" && (
@@ -151,7 +151,7 @@ export default function Header() {
             </nav>
 
             {/* CTA */}
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <Link to="/contact" className="btn-primary text-sm">
                 Get a Free Quote
               </Link>
@@ -159,9 +159,11 @@ export default function Header() {
 
             {/* Mobile toggle */}
             <button
-              className="lg:hidden p-2 text-slate-700"
+              className="xl:hidden w-11 h-11 grid place-items-center text-slate-700"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -170,14 +172,14 @@ export default function Header() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-100 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <div id="mobile-menu" className="xl:hidden bg-white border-t border-slate-100 max-h-[calc(100vh-80px)] overflow-y-auto">
             <nav className="px-4 py-4 space-y-1">
-              <Link to="/" className="block py-2 text-slate-700 font-medium">Home</Link>
-              <Link to="/about" className="block py-2 text-slate-700 font-medium">About</Link>
+              <Link to="/" className="block py-3 text-slate-700 font-medium">Home</Link>
+              <Link to="/about" className="block py-3 text-slate-700 font-medium">About</Link>
 
               <div>
                 <button
-                  className="flex items-center justify-between w-full py-2 text-slate-700 font-medium"
+                  className="flex items-center justify-between w-full py-3 text-slate-700 font-medium"
                   onClick={() => setMobileServiceCategory(mobileServiceCategory === "services" ? null : "services")}
                 >
                   Services <ChevronDown size={16} className={`transition-transform ${mobileServiceCategory === "services" ? "rotate-180" : ""}`} />
@@ -186,7 +188,7 @@ export default function Header() {
                   <div className="pl-4 space-y-3 pb-2">
                     {SERVICES.map((cat) => (
                       <div key={cat.slug}>
-                        <Link to={`/services/${cat.slug}`} className="block py-1.5 text-sm font-semibold text-slate-900">
+                        <Link to={`/services/${cat.slug}`} className="block py-2.5 text-sm font-semibold text-slate-900">
                           {cat.category}
                         </Link>
                         <div className="pl-3 space-y-1">
@@ -194,7 +196,7 @@ export default function Header() {
                             <Link
                               key={item.slug}
                               to={`/services/${cat.slug}/${item.slug}`}
-                              className="block py-1 text-sm text-slate-600"
+                              className="block py-2.5 text-sm text-slate-600"
                             >
                               {item.name}
                             </Link>
@@ -206,13 +208,13 @@ export default function Header() {
                 )}
               </div>
 
-              <Link to="/industries" className="block py-2 text-slate-700 font-medium">Industries</Link>
-              <Link to="/projects" className="block py-2 text-slate-700 font-medium">Projects</Link>
-              <Link to="/blog" className="block py-2 text-slate-700 font-medium">Blog</Link>
-              <Link to="/resources" className="block py-2 text-slate-700 font-medium">Resources</Link>
-              <Link to="/faq" className="block py-2 text-slate-700 font-medium">FAQ</Link>
-              <Link to="/careers" className="block py-2 text-slate-700 font-medium">Careers</Link>
-              <Link to="/contact" className="block py-2 text-slate-700 font-medium">Contact</Link>
+              <Link to="/industries" className="block py-3 text-slate-700 font-medium">Industries</Link>
+              <Link to="/projects" className="block py-3 text-slate-700 font-medium">Projects</Link>
+              <Link to="/blog" className="block py-3 text-slate-700 font-medium">Blog</Link>
+              <Link to="/resources" className="block py-3 text-slate-700 font-medium">Resources</Link>
+              <Link to="/faq" className="block py-3 text-slate-700 font-medium">FAQ</Link>
+              <Link to="/careers" className="block py-3 text-slate-700 font-medium">Careers</Link>
+              <Link to="/contact" className="block py-3 text-slate-700 font-medium">Contact</Link>
               <Link to="/contact" className="btn-primary w-full justify-center mt-4">
                 Get a Free Quote
               </Link>

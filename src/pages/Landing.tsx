@@ -276,7 +276,7 @@ export default function Landing() {
               <Phone size={20} className="text-amber-700" /> {COMPANY.phone}
             </a>
           </div>
-          <div className="bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-slate-100">
             <ContactForm compact />
           </div>
         </div>
