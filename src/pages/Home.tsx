@@ -459,7 +459,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="text-sm text-slate-500">Call Us</div>
-                    <a href={`tel:${COMPANY.phone}`} className="font-bold text-slate-900 hover:text-amber-700 transition-colors">
+                    <a href={`tel:+${COMPANY.whatsapp}`} className="font-bold text-slate-900 hover:text-amber-700 transition-colors">
                       {COMPANY.phone}
                     </a>
                   </div>
@@ -484,7 +484,7 @@ export default function Home() {
                 <p className="text-sm text-slate-600">
                   Electrical emergency? Call our 24-hour line:
                 </p>
-                <a href={`tel:${COMPANY.phone}`} className="text-amber-700 font-bold text-lg mt-1 inline-block">
+                <a href={`tel:+${COMPANY.whatsapp}`} className="text-amber-700 font-bold text-lg mt-1 inline-block">
                   {COMPANY.phone}
                 </a>
               </div>

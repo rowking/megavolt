@@ -30,7 +30,7 @@ export default function Header() {
       <div className="bg-slate-900 text-slate-300 text-sm hidden md:block">
         <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
+            <a href={`tel:+${COMPANY.whatsapp}`} className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
               <Phone size={14} /> {COMPANY.phone}
             </a>
             <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">

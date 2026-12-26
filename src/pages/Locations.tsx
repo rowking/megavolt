@@ -121,7 +121,7 @@ export function LocationDetail() {
             <h3 className="font-bold text-slate-900 mb-2">Need a Service in {location.city}?</h3>
             <p className="text-slate-600 text-sm mb-4">Call us or send an enquiry for a free consultation.</p>
             <div className="flex gap-3">
-              <a href={`tel:${COMPANY.phone}`} className="btn-primary text-sm">
+              <a href={`tel:+${COMPANY.whatsapp}`} className="btn-primary text-sm">
                 <Phone size={16} /> {COMPANY.phone}
               </a>
               <Link to="/contact" className="btn-outline text-sm">

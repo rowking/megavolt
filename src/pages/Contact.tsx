@@ -25,7 +25,7 @@ export default function Contact() {
           <div className="grid lg:grid-cols-3 gap-8 mb-12">
             {/* Contact cards */}
             <div className="space-y-4">
-              <a href={`tel:${COMPANY.phone}`} className="bg-white rounded-2xl p-6 border border-slate-100 card-hover flex items-center gap-4">
+              <a href={`tel:+${COMPANY.whatsapp}`} className="bg-white rounded-2xl p-6 border border-slate-100 card-hover flex items-center gap-4">
                 <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
                   <Phone size={22} className="text-amber-700" />
                 </div>
