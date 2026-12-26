@@ -24,6 +24,13 @@ function page(url) {
   swap(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(seo.description)}" />`);
   swap(/<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${seo.robots || "index, follow"}" />`);
   swap(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${can}" />`);
+  if (url === "/" || url === "/ar") {
+    html = html.replace(
+      /<link rel="canonical" href="[^"]*" \/>/,
+      `<link rel="canonical" href="${can}" />\n    <link rel="alternate" hreflang="en" href="https://megavolt.ae/" />\n    <link rel="alternate" hreflang="ar" href="https://megavolt.ae/ar" />\n    <link rel="alternate" hreflang="x-default" href="https://megavolt.ae/" />`,
+    );
+  }
+  if (url === "/ar") html = html.replace('<html lang="en">', '<html lang="ar" dir="rtl">');
   swap(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(seo.title)}" />`);
   swap(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(seo.description)}" />`);
   swap(/<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${seo.type || "website"}" />`);

@@ -21,6 +21,7 @@ import Contact from "./pages/Contact";
 import { LocationsOverview, LocationDetail } from "./pages/Locations";
 import { Privacy, Terms, Cookies, NotFound } from "./pages/Legal";
 import Landing from "./pages/Landing";
+import Arabic from "./pages/Arabic";
 import { applySeo } from "./seo";
 
 function RouteEffects() {
@@ -68,6 +69,7 @@ export function Site() {
               <Route path="/mep-contractor-dubai" element={<Landing />} />
               <Route path="/ev-charger-installation-dubai" element={<Landing />} />
               <Route path="/power-upgrade-dubai" element={<Landing />} />
+              <Route path="/ar" element={<Arabic />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </PageTransition>
