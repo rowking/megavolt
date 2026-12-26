@@ -87,6 +87,7 @@ export default function Footer() {
                 ["/mep-contractor-dubai", "MEP Contractor Dubai"],
                 ["/ev-charger-installation-dubai", "EV Charger Installation"],
                 ["/power-upgrade-dubai", "Power Upgrade & Load Increase"],
+                ["/db-lv-panel-installation-dubai", "DB & LV Panel Installation"],
               ].map(([to, label]) => (
                 <li key={to}>
                   <Link to={to} className="flex items-center gap-1 py-1.5 text-slate-400 hover:text-amber-400 transition-colors">
