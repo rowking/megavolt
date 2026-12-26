@@ -4,6 +4,8 @@ import {
   ArrowRight, CheckCircle, ChevronRight,
 } from "lucide-react";
 import { SERVICES, COMPANY } from "../data/siteData";
+import { SERVICE_DETAILS, serviceHref } from "../data/serviceDetails";
+import type { ReactNode } from "react";
 import { HeroBackdrop } from "../components/Artwork";
 import Breadcrumbs from "../components/Breadcrumbs";
 import CTASection from "../components/CTASection";
@@ -13,6 +15,17 @@ import type { LucideIcon } from "lucide-react";
 const iconMap: Record<string, LucideIcon> = {
   Cpu, ShieldCheck, Wrench, Building2, Zap, Sun,
 };
+
+
+/** Approval-intent cards link to UAE Approval Hub; the rest stay internal. */
+function ItemLink({ category, item, className, children }: { category: string; item: string; className?: string; children: ReactNode }) {
+  const href = serviceHref(category, item);
+  return href.startsWith("http") ? (
+    <a href={href} className={className}>{children}</a>
+  ) : (
+    <Link to={href} className={className}>{children}</Link>
+  );
+}
 
 export function ServicesOverview() {
   return (
@@ -51,9 +64,10 @@ export function ServicesOverview() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {cat.items.map((item) => (
-                    <Link
+                    <ItemLink
                       key={item.slug}
-                      to={`/services/${cat.slug}/${item.slug}`}
+                      category={cat.slug}
+                      item={item.slug}
                       className="group bg-white rounded-xl p-5 border border-slate-100 card-hover flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
@@ -63,7 +77,7 @@ export function ServicesOverview() {
                         </span>
                       </div>
                       <ArrowRight size={16} className="text-slate-300 group-hover:text-amber-500 transition-colors" />
-                    </Link>
+                    </ItemLink>
                   ))}
                 </div>
               </div>
@@ -114,9 +128,10 @@ export function ServiceCategory() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cat.items.map((item) => (
-              <Link
+              <ItemLink
                 key={item.slug}
-                to={`/services/${cat.slug}/${item.slug}`}
+                category={cat.slug}
+                item={item.slug}
                 className="group bg-white rounded-2xl p-6 border border-slate-100 card-hover"
               >
                 <div className="flex items-center gap-3 mb-3">
@@ -134,7 +149,7 @@ export function ServiceCategory() {
                 <span className="inline-flex items-center gap-1 text-amber-700 font-semibold text-sm mt-4 group-hover:gap-2 transition-all">
                   Learn More <ArrowRight size={16} />
                 </span>
-              </Link>
+              </ItemLink>
             ))}
           </div>
         </div>
@@ -163,6 +178,7 @@ export function ServiceDetail() {
   }
 
   const Icon = iconMap[cat.icon] || Cpu;
+  const detail = SERVICE_DETAILS[`${cat.slug}/${item.slug}`];
 
   return (
     <div>
@@ -196,16 +212,17 @@ export function ServiceDetail() {
           <div className="prose prose-slate max-w-none">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Overview</h2>
             <p className="text-slate-600 text-lg leading-relaxed">
-              Our {item.name} service is part of our {cat.category} division. We provide
+              {detail ? detail.intro : <>Our {item.name} service is part of our {cat.category} division. We provide
               end-to-end solutions for residential, commercial, and industrial projects across
               Dubai and the wider UAE. As a DEWA registered contractor working with
               {COMPANY.authorities} UAE authorities, we prepare complete, authority-ready
-              submissions to avoid delays.
+              submissions to avoid delays.</>}
             </p>
+            {detail && <p className="text-slate-600 mt-4 leading-relaxed">{detail.note}</p>}
 
             <h2 className="text-2xl font-bold text-slate-900 mt-8 mb-4">What We Deliver</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {[
+              {(detail ? detail.scope : [
                 "Site survey and requirements assessment",
                 "Detailed engineering design and calculations",
                 "Authority-ready drawings and documentation",
@@ -214,7 +231,7 @@ export function ServiceDetail() {
                 "Testing, certification, and handover",
                 "Ongoing maintenance and support",
                 "24/7 emergency response for critical systems",
-              ].map((point, i) => (
+              ]).map((point, i) => (
                 <div key={i} className="flex items-start gap-2">
                   <CheckCircle size={20} className="text-amber-500 flex-shrink-0 mt-0.5" />
                   <span className="text-slate-700">{point}</span>
@@ -258,13 +275,14 @@ export function ServiceDetail() {
             <h3 className="font-bold text-slate-900 mb-4">Other {cat.category} Services</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {cat.items.filter((i) => i.slug !== item.slug).map((i) => (
-                <Link
+                <ItemLink
                   key={i.slug}
-                  to={`/services/${cat.slug}/${i.slug}`}
+                  category={cat.slug}
+                  item={i.slug}
                   className="flex items-center gap-2 text-slate-600 hover:text-amber-700 transition-colors"
                 >
                   <ChevronRight size={16} className="text-amber-400" /> {i.name}
-                </Link>
+                </ItemLink>
               ))}
             </div>
           </div>

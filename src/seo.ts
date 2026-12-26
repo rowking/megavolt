@@ -1,5 +1,6 @@
 import { SERVICES, INDUSTRIES, PROJECTS, BLOG_POSTS, LOCATIONS, COMPANY } from "./data/siteData";
 import { LANDING_PAGES } from "./data/landing";
+import { SERVICE_DETAILS } from "./data/serviceDetails";
 
 export const SITE = "https://megavolt.ae";
 export const OG_IMAGE = `${SITE}/og-image.png`;
@@ -108,6 +109,14 @@ export function getSeo(pathname: string): Seo {
     }
     const item = cat?.items.find((i) => i.slug === b);
     if (cat && item) {
+      const detail = SERVICE_DETAILS[`${cat.slug}/${item.slug}`];
+      if (detail) {
+        return {
+          title: `${item.name} in Dubai | Megavolt`,
+          description: clip(detail.meta),
+          indexable: true,
+        };
+      }
       return {
         title: `${item.name} in Dubai | ${brand}`,
         description: clip(`${item.name} in Dubai as part of our ${cat.category} services. Free consultation, call +971 56 596 6254.`),
