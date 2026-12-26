@@ -3,7 +3,45 @@ import {
   Cpu, ShieldCheck, Wrench, Building2, Zap, Sun,
   ArrowRight, CheckCircle, ChevronRight,
 } from "lucide-react";
-import { SERVICES, COMPANY } from "../data/siteData";
+import { SERVICES, COMPANY, PROJECTS, BLOG_POSTS } from "../data/siteData";
+
+function serviceSchema(name: string, description: string, path: string, crumbs: { name: string; item: string }[]) {
+  return JSON.stringify([
+    { "@context": "https://schema.org", "@type": "Service", name, description,
+      serviceType: name, url: `https://megavolt.ae${path}`,
+      provider: { "@id": "https://megavolt.ae/#business" },
+      areaServed: { "@type": "City", name: "Dubai" } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })) },
+  ]);
+}
+
+/** Real projects + guides in the same category, linked from service pages. */
+function RelatedWork({ category }: { category: string }) {
+  const projects = PROJECTS.filter((p) => p.category === category).slice(0, 3);
+  const guides = BLOG_POSTS.filter((p) => p.category === category).slice(0, 2);
+  if (!projects.length && !guides.length) return null;
+  return (
+    <div className="mt-12 pt-8 border-t border-slate-100">
+      {projects.length > 0 && (<>
+        <h3 className="font-bold text-slate-900 mb-4">Recent {category} Projects</h3>
+        <ul className="space-y-2 mb-6">
+          {projects.map((p) => (
+            <li key={p.slug}><Link to={`/projects/${p.slug}`} className="text-amber-700 font-semibold hover:underline">{p.title}</Link> <span className="text-slate-500 text-sm">— {p.location}</span></li>
+          ))}
+        </ul>
+      </>)}
+      {guides.length > 0 && (<>
+        <h3 className="font-bold text-slate-900 mb-4">Related Guides</h3>
+        <ul className="space-y-2">
+          {guides.map((g) => (
+            <li key={g.slug}><Link to={`/blog/${g.slug}`} className="text-amber-700 font-semibold hover:underline">{g.title}</Link></li>
+          ))}
+        </ul>
+      </>)}
+    </div>
+  );
+}
 import { SERVICE_DETAILS, serviceHref } from "../data/serviceDetails";
 import type { ReactNode } from "react";
 import { HeroBackdrop } from "../components/Artwork";
@@ -155,6 +193,13 @@ export function ServiceCategory() {
         </div>
       </section>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceSchema(
+        `${cat.category} in Dubai`, cat.description, `/services/${cat.slug}`,
+        [{ name: "Home", item: "https://megavolt.ae/" }, { name: "Services", item: "https://megavolt.ae/services" }, { name: cat.category, item: `https://megavolt.ae/services/${cat.slug}` }]) }} />
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4"><RelatedWork category={cat.category} /></div>
+      </section>
+
       <CTASection
         title={`Need ${cat.category}?`}
         subtitle="Get a free consultation with our licensed UAE engineers today."
@@ -287,6 +332,14 @@ export function ServiceDetail() {
             </div>
           </div>
         </div>
+      </section>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceSchema(
+        `${item.name} in Dubai`, detail ? detail.meta : `${item.name} in Dubai as part of our ${cat.category} services.`,
+        `/services/${cat.slug}/${item.slug}`,
+        [{ name: "Home", item: "https://megavolt.ae/" }, { name: "Services", item: "https://megavolt.ae/services" }, { name: cat.category, item: `https://megavolt.ae/services/${cat.slug}` }, { name: item.name, item: `https://megavolt.ae/services/${cat.slug}/${item.slug}` }]) }} />
+      <section className="pb-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4"><RelatedWork category={cat.category} /></div>
       </section>
 
       <CTASection

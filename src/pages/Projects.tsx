@@ -1,6 +1,13 @@
 import { Link, useParams } from "react-router-dom";
 import { MapPin, CheckCircle } from "lucide-react";
-import { PROJECTS } from "../data/siteData";
+import { PROJECTS, BLOG_POSTS } from "../data/siteData";
+
+/** Project category -> the guide that explains the approvals behind this kind of work. */
+const CATEGORY_GUIDE: Record<string, string> = {
+  "MEP Contracting": "how-to-get-dewa-approval-dubai",
+  "Authority Approvals": "dubai-civil-defence-approval-guide",
+  "Fit-out Services": "office-fit-out-approval-dubai-checklist",
+};
 import { HeroBackdrop } from "../components/Artwork";
 import ProjectThumb from "../components/ProjectThumb";
 import Breadcrumbs from "../components/Breadcrumbs";
@@ -80,6 +87,7 @@ export function ProjectDetail() {
     );
   }
 
+  const guide = BLOG_POSTS.find((p) => p.slug === CATEGORY_GUIDE[project.category]);
   const others = PROJECTS.filter((p) => p.id !== project.id);
   const related = [
     ...others.filter((p) => p.category === project.category),
@@ -108,8 +116,9 @@ export function ProjectDetail() {
         { "@context": "https://schema.org", "@type": "Article", headline: `${project.title} — Case Study`,
           description: `${project.location}: ${project.scope}.`,
           image: project.image ? `https://megavolt.ae${project.image}` : undefined,
-          author: { "@type": "Organization", name: "Megavolt Technical Services Co. LLC", url: "https://megavolt.ae/" },
-          publisher: { "@type": "Organization", name: "Megavolt Technical Services Co. LLC", url: "https://megavolt.ae/" },
+          author: { "@id": "https://megavolt.ae/#business" },
+          publisher: { "@id": "https://megavolt.ae/#business" },
+          inLanguage: "en-AE",
           mainEntityOfPage: `https://megavolt.ae/projects/${project.slug}`,
           about: [project.category, project.location, ...project.authorities] },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -183,6 +192,15 @@ export function ProjectDetail() {
               Related service:{" "}
               <Link to={project.service.path} className="text-amber-700 font-semibold hover:underline">
                 {project.service.label}
+              </Link>
+            </p>
+          )}
+
+          {guide && (
+            <p className="mt-4 text-slate-700">
+              Related guide:{" "}
+              <Link to={`/blog/${guide.slug}`} className="text-amber-700 font-semibold hover:underline">
+                {guide.title}
               </Link>
             </p>
           )}
