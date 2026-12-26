@@ -23,8 +23,8 @@ export default function Footer() {
       </div>
 
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+      <div className="max-w-7xl mx-auto px-4 pt-12 pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           {/* Brand */}
           <div className="lg:col-span-3">
             <div className="flex items-center gap-3 mb-4">
@@ -59,7 +59,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all"
+                  className="w-11 h-11 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all"
                   aria-label={label}
                 >
                   <Icon size={18} />
@@ -71,12 +71,12 @@ export default function Footer() {
           {/* Services */}
           <div className="lg:col-span-3">
             <h2 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">Services</h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 text-sm">
               {SERVICES.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     to={`/services/${cat.slug}`}
-                    className="flex items-center gap-1 text-slate-400 hover:text-amber-400 transition-colors"
+                    className="flex items-center gap-1 py-1.5 text-slate-400 hover:text-amber-400 transition-colors"
                   >
                     <ChevronRight size={14} /> {cat.category}
                   </Link>
@@ -89,7 +89,7 @@ export default function Footer() {
                 ["/power-upgrade-dubai", "Power Upgrade & Load Increase"],
               ].map(([to, label]) => (
                 <li key={to}>
-                  <Link to={to} className="flex items-center gap-1 text-slate-400 hover:text-amber-400 transition-colors">
+                  <Link to={to} className="flex items-center gap-1 py-1.5 text-slate-400 hover:text-amber-400 transition-colors">
                     <ChevronRight size={14} /> {label}
                   </Link>
                 </li>
@@ -100,12 +100,12 @@ export default function Footer() {
           {/* Industries */}
           <div className="lg:col-span-2">
             <h2 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">Industries</h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 text-sm">
               {INDUSTRIES.slice(0, 8).map((ind) => (
                 <li key={ind.slug}>
                   <Link
                     to={`/industries/${ind.slug}`}
-                    className="flex items-center gap-1 text-slate-400 hover:text-amber-400 transition-colors"
+                    className="flex items-center gap-1 py-1.5 text-slate-400 hover:text-amber-400 transition-colors"
                   >
                     <ChevronRight size={14} /> {ind.name.split(" ")[0]}
                   </Link>
@@ -117,12 +117,12 @@ export default function Footer() {
           {/* Locations */}
           <div className="lg:col-span-2">
             <h2 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">Locations</h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 text-sm">
               {LOCATIONS.map((loc) => (
                 <li key={loc.slug}>
                   <Link
                     to={`/locations/${loc.slug}`}
-                    className="flex items-center gap-1 text-slate-400 hover:text-amber-400 transition-colors"
+                    className="flex items-center gap-1 py-1.5 text-slate-400 hover:text-amber-400 transition-colors"
                   >
                     <ChevronRight size={14} /> {loc.city}
                   </Link>
@@ -148,12 +148,12 @@ export default function Footer() {
                 <Clock size={16} className="text-amber-400" /> {COMPANY.hours}
               </li>
               <li>
-                <a href={`tel:+${COMPANY.whatsapp}`} className="flex items-center gap-2 text-slate-400 hover:text-amber-400 transition-colors">
+                <a href={`tel:+${COMPANY.whatsapp}`} className="flex items-center gap-2 py-1.5 text-slate-400 hover:text-amber-400 transition-colors">
                   <Phone size={16} className="text-amber-400" /> {COMPANY.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2 text-slate-400 hover:text-amber-400 transition-colors">
+                <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2 py-1.5 text-slate-400 hover:text-amber-400 transition-colors">
                   <Mail size={16} className="text-amber-400" /> {COMPANY.email}
                 </a>
               </li>
@@ -167,9 +167,9 @@ export default function Footer() {
             © {new Date().getFullYear()} {COMPANY.brand}. All rights reserved. | {COMPANY.legal}
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/privacy" className="hover:text-amber-400 transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-amber-400 transition-colors">Terms of Use</Link>
-            <Link to="/cookies" className="hover:text-amber-400 transition-colors">Cookie Policy</Link>
+            <Link to="/privacy" className="py-2 hover:text-amber-400 transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="py-2 hover:text-amber-400 transition-colors">Terms of Use</Link>
+            <Link to="/cookies" className="py-2 hover:text-amber-400 transition-colors">Cookie Policy</Link>
           </div>
         </div>
       </div>

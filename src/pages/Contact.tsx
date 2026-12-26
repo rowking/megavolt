@@ -82,7 +82,7 @@ export default function Contact() {
             </div>
 
             {/* Form */}
-            <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+            <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-slate-100">
               <h2 className="text-2xl font-bold text-slate-900 mb-6">Send Us a Message</h2>
               <ContactForm />
             </div>
@@ -107,7 +107,7 @@ export default function Contact() {
                     <h3 className="font-bold text-slate-900">{office.name}</h3>
                     <p className="text-sm text-slate-600 mt-1">{office.address}</p>
                   </div>
-                  <a href={office.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-amber-700 font-semibold hover:underline whitespace-nowrap">
+                  <a href={office.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-amber-700 font-semibold hover:underline whitespace-nowrap py-2 px-1">
                     Directions
                   </a>
                 </div>

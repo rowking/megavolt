@@ -139,8 +139,10 @@ export function ProjectDetail() {
               <img
                 src={project.image}
                 alt={project.imageAlt || project.title}
-                width={800}
-                height={600}
+                width={400}
+                height={360}
+                loading="lazy"
+                decoding="async"
                 className="w-full max-h-[520px] object-contain bg-slate-100 rounded-2xl border border-slate-200"
               />
               <figcaption className="text-sm text-slate-500 mt-2">

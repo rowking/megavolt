@@ -94,7 +94,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 animate-bounce-slow">
+        <div aria-hidden="true" className="hidden md:block absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 animate-bounce-slow">
           <ChevronRight size={24} className="rotate-90" />
         </div>
       </section>
@@ -490,7 +490,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-slate-100">
               <h3 className="text-xl font-bold text-slate-900 mb-6">Request a Free Quote</h3>
               <ContactForm compact />
             </div>
