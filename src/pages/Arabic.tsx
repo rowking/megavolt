@@ -17,7 +17,7 @@ export default function Arabic() {
   return (
     <div dir="rtl" lang="ar" className="bg-white text-slate-800">
       <section className="bg-slate-900 text-white py-20 px-5 text-center">
-        <p className="text-amber-400 font-semibold mb-4">مقاول كهرباء مسجّل لدى ديوا منذ 2020</p>
+        <p className="text-amber-400 font-semibold mb-4">مقاول كهرباء مسجّل لدى ديوا منذ <bdi dir="ltr" className="ltr-num">2020</bdi></p>
         <h1 className="text-4xl md:text-5xl font-extrabold leading-snug max-w-3xl mx-auto mb-5">
           مقاول كهرباء معتمد من ديوا في دبي
         </h1>
@@ -33,7 +33,7 @@ export default function Arabic() {
             اطلب عرض سعر مجاني
           </a>
           <a href="tel:+971565966254" className="border border-amber-400 text-amber-400 font-bold px-8 py-3.5 rounded-full">
-            <span dir="ltr">+971 56 596 6254</span>
+            <bdi dir="ltr" className="ltr-num">+971 56 596 6254</bdi>
           </a>
         </div>
       </section>
@@ -60,7 +60,7 @@ export default function Arabic() {
             </details>
           ))}
           <p className="text-center mt-10 leading-8">
-            المكتب الرئيسي: 12 شارع 22A، الخبيصي، ديرة، دبي · الفرع: المدينة العالمية، دبي
+            المكتب الرئيسي: <bdi dir="ltr" className="ltr-num">12</bdi> شارع <bdi dir="ltr" className="ltr-num">22A</bdi>، الخبيصي، ديرة، دبي · الفرع: المدينة العالمية، دبي
             <br />
             نعمل على مدار الساعة —{" "}
             <a className="text-amber-600 font-bold" href="https://www.uaeapprovalhub.com/ar/">
