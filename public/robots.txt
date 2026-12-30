@@ -13,4 +13,10 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
 Sitemap: https://megavolt.ae/sitemap.xml

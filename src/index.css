@@ -538,3 +538,163 @@ a[href^="mailto:"] {
 .ltr-num {
   unicode-bidi: isolate;
 }
+
+/* ===== DESIGN PATTERNS (Dec 2026): bento, kinetic type, glass,
+   scroll animation, micro-interactions, 3D hero =====
+   Lightweight CSS only, existing slate/amber theme. All motion is
+   transform/opacity, hover-gated where relevant, and disabled
+   under prefers-reduced-motion below. */
+
+/* --- 3D hero: layered depth + gentle pointer tilt (desktop only).
+   --mx/--my (-0.5..0.5) are set from Home.tsx without re-rendering. --- */
+.hero-3d {
+  --mx: 0;
+  --my: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-3d-content {
+    transform: perspective(1200px)
+      rotateX(calc(var(--my) * -2deg))
+      rotateY(calc(var(--mx) * 3deg));
+    transition: transform 0.25s ease-out;
+  }
+  .hero-depth-layer {
+    transform: translate3d(calc(var(--mx) * -16px), calc(var(--my) * -10px), 0);
+    transition: transform 0.25s ease-out;
+  }
+}
+
+/* --- Kinetic typography: hero words rise in sequence; the amber
+   gradient word keeps moving slowly after it lands. --- */
+@keyframes kinetic-rise {
+  from { opacity: 0; transform: translateY(0.45em) rotate(1.5deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+.kinetic-word {
+  display: inline-block;
+  animation: kinetic-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kinetic-heading .gradient-text {
+  background-size: 200% 100%;
+  animation:
+    kinetic-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    gradient-shift 6s ease infinite;
+}
+
+/* --- Glassmorphism: frosted panels over photo/dark sections.
+   Solid-ish fallbacks keep text readable where blur is unsupported. --- */
+.glass-chip {
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.glass-panel {
+  background: rgba(15, 23, 42, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 40px rgba(2, 6, 23, 0.35);
+}
+.glass-light {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+.glass-card {
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel { background: rgba(15, 23, 42, 0.78); }
+  .glass-light { background: #ffffff; }
+  .glass-card { background: rgba(255, 255, 255, 0.10); }
+}
+
+/* --- Bento grid: first two "most requested" cards run wider on
+   desktop (spans set in Home.tsx); single column on phones. --- */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+}
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at 18% 0%, rgba(245, 158, 11, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .bento-card:hover::before { opacity: 1; }
+  .bento-card:hover svg { transform: scale(1.12) rotate(-4deg); }
+}
+.bento-card svg {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Scroll animation: native scroll-driven entrance for bento
+   cards where supported, layered on the existing Reveal/IO system.
+   Unsupported browsers simply keep the Reveal animation. --- */
+@supports (animation-timeline: view()) {
+  @keyframes scroll-settle {
+    from { opacity: 0.35; transform: translateY(20px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bento-card {
+    animation: scroll-settle linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+/* --- Micro-interactions: press feedback, nav underline draw,
+   FAQ hover, amber text selection. --- */
+.btn-primary:active,
+.btn-secondary:active,
+.btn-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+.card-hover:active {
+  transform: translateY(-2px) scale(0.995);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .nav-link:hover::after { transform: scaleX(1); }
+  details > summary:hover { color: #b45309; }
+}
+details > summary {
+  transition: color 0.2s ease;
+}
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+/* Reduced motion: stop every new pattern, keep content fully visible. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-content,
+  .hero-depth-layer,
+  .kinetic-word,
+  .bento-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

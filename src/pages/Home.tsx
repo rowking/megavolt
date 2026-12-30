@@ -1,3 +1,4 @@
+import { useRef, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, CheckCircle, ShieldCheck, Zap, Wrench, Building2,
@@ -23,10 +24,27 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  // 3D hero depth: pointer position drives CSS variables only (no re-render).
+  // CSS applies the tilt solely on hover-capable, fine-pointer devices and
+  // disables it for reduced-motion visitors, so touch/mobile stays static.
+  const onHeroMove = (e: MouseEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", String((e.clientX - r.left) / r.width - 0.5));
+    el.style.setProperty("--my", String((e.clientY - r.top) / r.height - 0.5));
+  };
+  const onHeroLeave = () => {
+    heroRef.current?.style.setProperty("--mx", "0");
+    heroRef.current?.style.setProperty("--my", "0");
+  };
+
   return (
     <div>
       {/* Hero */}
-      <section className="relative min-h-[600px] flex items-center overflow-hidden">
+      <section ref={heroRef} onMouseMove={onHeroMove} onMouseLeave={onHeroLeave} className="hero-3d relative min-h-[600px] flex items-center overflow-hidden">
         <div className="absolute inset-0 overflow-hidden bg-slate-900">
           <img
             src={HERO_IMAGE.src}
@@ -41,7 +59,7 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-900/80 to-slate-900/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/40" />
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg className="hero-depth-layer absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <g fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeOpacity="0.25">
               <path d="M980 0 V180 H1180 V420 H1440" />
               <path d="M1120 0 V110 H1300 V300" />
@@ -55,13 +73,18 @@ export default function Home() {
           </svg>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-20 relative z-10">
+        <div className="hero-3d-content max-w-7xl mx-auto px-4 py-20 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-amber-500/20 backdrop-blur-sm border border-amber-400/30 text-amber-300 px-4 py-2 rounded-full text-sm font-medium mb-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+            <div className="inline-flex items-center gap-2 glass-chip bg-amber-500/20 border border-amber-400/30 text-amber-300 px-4 py-2 rounded-full text-sm font-medium mb-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
               <Sparkles size={16} /> DEWA Registered Contractor · Open 24 Hours
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white leading-[1.08] mb-6" style={{ fontFamily: "Montserrat, Inter, system-ui, sans-serif", animationDelay: '0.2s' }}>
-              Electrical &amp; MEP Contractor in <span className="gradient-text draw-underline">Dubai</span>
+            <h1 className="kinetic-heading text-4xl md:text-6xl font-bold text-white leading-[1.08] mb-6" style={{ fontFamily: "Montserrat, Inter, system-ui, sans-serif" }}>
+              <span className="kinetic-word" style={{ animationDelay: "0.15s" }}>Electrical</span>{" "}
+              <span className="kinetic-word" style={{ animationDelay: "0.25s" }}>&amp;</span>{" "}
+              <span className="kinetic-word" style={{ animationDelay: "0.35s" }}>MEP</span>{" "}
+              <span className="kinetic-word" style={{ animationDelay: "0.45s" }}>Contractor</span>{" "}
+              <span className="kinetic-word" style={{ animationDelay: "0.55s" }}>in</span>{" "}
+              <span className="kinetic-word gradient-text draw-underline" style={{ animationDelay: "0.65s" }}>Dubai</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-200 mb-8 leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
               Power upgrades, new and separate meters, DB and panel works, fit-outs, EV chargers and
@@ -79,7 +102,7 @@ export default function Home() {
             </div>
 
             {/* Quick stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+            <div className="glass-panel grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 p-5 sm:p-6 rounded-2xl animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
               {STATS.map((s, i) => {
                 const Icon = iconMap[s.icon] || CheckCircle;
                 return (
@@ -150,7 +173,7 @@ export default function Home() {
                 decoding="async"
                 className="rounded-2xl shadow-2xl w-full h-auto ring-1 ring-slate-900/5"
               />
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6 border border-slate-100 max-w-xs hidden md:block">
+              <div className="glass-light absolute -bottom-6 -left-6 rounded-2xl shadow-xl p-6 max-w-xs hidden md:block">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
                     <ShieldCheck size={24} className="text-green-600" />
@@ -297,7 +320,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-2" style={{ fontFamily: "Montserrat, Inter, system-ui, sans-serif" }}>What Clients Ask Us For</h2>
           </div>
           </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="bento-grid grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
             {[
               { to: "/electrical-contractor-dubai", icon: Zap, title: "DEWA Approved Electrical Contractor", desc: "DB and panel works, power upgrades, meters and wiring by a DEWA approved contractor in Dubai." },
               { to: "/mep-contractor-dubai", icon: Wrench, title: "MEP Contractor Dubai", desc: "Electrical, AC, plumbing and fire works with the approvals coordinated by one team." },
@@ -305,8 +328,8 @@ export default function Home() {
               { to: "/power-upgrade-dubai", icon: TrendingUp, title: "Power Upgrade & Load Increase", desc: "More load from DEWA and a bigger board for new ACs, kitchens, machines or EV chargers." },
               { to: "/services/authority-approvals", icon: ShieldCheck, title: "DEWA, RTA & DM Approvals", desc: "Drawings and submissions for DEWA, RTA NOC, Dubai Municipality and Civil Defence." },
             ].map((c, i) => (
-              <Reveal key={c.to} delay={i * 90}>
-                <Link to={c.to} className="group block h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-500 hover:bg-white/10 hover:border-amber-400/50 hover:-translate-y-1">
+              <Reveal key={c.to} delay={i * 90} className={i < 2 ? "h-full lg:col-span-3" : i === 4 ? "h-full sm:col-span-2 lg:col-span-2" : "h-full lg:col-span-2"}>
+                <Link to={c.to} className="bento-card glass-card group block h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:bg-white/10 hover:border-amber-400/50 hover:-translate-y-1">
                   <c.icon size={26} className="text-amber-400 mb-4 transition-transform duration-500 group-hover:scale-110" />
                   <h3 className="text-white font-bold mb-2">{c.title}</h3>
                   <p className="text-sm text-slate-300 leading-relaxed">{c.desc}</p>
