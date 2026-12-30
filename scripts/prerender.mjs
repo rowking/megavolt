@@ -31,6 +31,7 @@ function page(url) {
     );
   }
   if (url === "/ar") html = html.replace('<html lang="en">', '<html lang="ar" dir="rtl">');
+  if (url === "/ar") swap(/<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="ar_AE" />`);
   swap(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(seo.title)}" />`);
   swap(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(seo.description)}" />`);
   swap(/<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${seo.type || "website"}" />`);

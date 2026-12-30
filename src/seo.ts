@@ -21,7 +21,7 @@ const STATIC: Record<string, Omit<Seo, "indexable">> = {
   "/": {
     title: "DEWA Approved Electrical Contractor in Dubai | Megavolt",
     description:
-      "DEWA registered electrical & MEP contractor in Dubai since 2020: sub-metering & metering projects, power upgrades, new meters, DB works, fit-outs, EV chargers.",
+      "DEWA approved electrical contractor in Dubai since 2020: load upgrades, new meters, DB works, EV chargers, fit-outs and approvals. Open 24 hours.",
   },
   "/ar": {
     title: "مقاول كهرباء معتمد من ديوا في دبي | ميغافولت",
@@ -226,4 +226,6 @@ export function applySeo(pathname: string) {
   set('meta[name="twitter:title"]', "name", "twitter:title", seo.title);
   set('meta[name="twitter:description"]', "name", "twitter:description", seo.description);
   set('meta[name="twitter:image"]', "name", "twitter:image", OG_IMAGE);
+  set('meta[property="og:image"]', "property", "og:image", OG_IMAGE);
+  set('meta[property="og:locale"]', "property", "og:locale", pathname.replace(/\/+$/, "") === "/ar" ? "ar_AE" : "en_AE");
 }
