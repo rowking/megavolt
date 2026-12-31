@@ -523,6 +523,22 @@ export default function Home() {
                 </div>
               </div>
 
+              <div className="mt-8 p-6 bg-white rounded-2xl border border-slate-200">
+                <h3 className="font-bold text-slate-900 mb-2">Megavolt Technical Services Co. LLC on Google</h3>
+                <p className="text-sm text-slate-600">
+                  Read or leave a Google review for our Deira main office (12 22A Street, Al Khabaisi) or our
+                  International City branch. Call or WhatsApp {COMPANY.phone}.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-4">
+                  <a href="https://g.page/r/CY8JuqiJRh7bEBM/review" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-bold hover:text-amber-800">
+                    Google reviews — Deira
+                  </a>
+                  <a href="https://g.page/r/CbHIiaMWU7S-EBM/review" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-bold hover:text-amber-800">
+                    Google reviews — International City
+                  </a>
+                </div>
+              </div>
+
               <div className="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-100">
                 <h3 className="font-bold text-slate-900 mb-2">Emergency MEP Service</h3>
                 <p className="text-sm text-slate-600">
